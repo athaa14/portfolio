@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rasyad Atha Zahran - Portfolio</title>
+    
+    <!-- External Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0f172a',
+                        secondary: '#1e293b',
+                        accent: '#38bdf8',
+                        accentHover: '#0ea5e9',
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="antialiased">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-card border-b border-slate-700/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <span class="text-xl font-bold text-white tracking-tighter">
+                        <i class="fas fa-code text-accent mr-2"></i>Portfolio
+                    </span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="text-gray-300 hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition-colors">Beranda</a>
+                        <a href="#about" class="text-gray-300 hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition-colors">Tentang</a>
+                        <a href="#skills" class="text-gray-300 hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition-colors">Skills</a>
+                        <a href="#experience" class="text-gray-300 hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition-colors">Pengalaman</a>
+                        <a href="#certificates" class="text-gray-300 hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition-colors">Sertifikat</a>
+                        <a href="#contact" class="bg-accent hover:bg-accentHover text-white px-4 py-2 rounded-full text-sm font-medium transition-all shadow-lg shadow-accent/20">Hubungi Saya</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-secondary border-b border-slate-700">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="text-gray-300 hover:text-accent block px-3 py-2 rounded-md text-base font-medium">Beranda</a>
+                <a href="#about" class="text-gray-300 hover:text-accent block px-3 py-2 rounded-md text-base font-medium">Tentang</a>
+                <a href="#skills" class="text-gray-300 hover:text-accent block px-3 py-2 rounded-md text-base font-medium">Skills</a>
+                <a href="#experience" class="text-gray-300 hover:text-accent block px-3 py-2 rounded-md text-base font-medium">Pengalaman</a>
+                <a href="#certificates" class="text-gray-300 hover:text-accent block px-3 py-2 rounded-md text-base font-medium">Sertifikat</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-24 overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-accent/10 rounded-full blur-3xl animate-pulse-slow"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 1s;"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="animate-fade-in-up">
+                <div class="inline-block mt-16 mb-4 px-4 py-1 rounded-full bg-slate-800 border border-slate-700 text-accent text-sm font-semibold tracking-wide">
+                    MAHASISWA INFORMATIKA | ALUMNI SMKN 11 BANDUNG
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight">
+                    Rasyad Atha <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent to-purple-500">Zahran</span>
+                </h1>
+                <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-400">
+                    Web Developer dengan pengalaman PKL di PT Chlorine Digital Media. Spesialis Laravel, PHP, dan pengembangan website modern.
+                </p>
+                <div class="mt-10 flex justify-center gap-4">
+                    <a href="#experience" class="px-8 py-3 rounded-full bg-accent hover:bg-accentHover text-white font-semibold transition-all shadow-lg shadow-accent/25 flex items-center gap-2">
+                        Lihat Pengalaman <i class="fas fa-arrow-down"></i>
+                    </a>
+                    <a href="#contact" class="px-8 py-3 rounded-full bg-slate-800 hover:bg-slate-700 text-white font-semibold border border-slate-600 transition-all">
+                        Hubungi Saya
+                    </a>
+                </div>
+            </div>
+            
+            <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-slate-800 pt-10">
+                <div class="p-4">
+                    <div class="text-3xl font-bold text-white">2nd</div>
+                    <div class="text-sm text-gray-500 mt-1">Semester</div>
+                </div>
+                <div class="p-4">
+                    <div class="text-3xl font-bold text-white">3.63</div>
+                    <div class="text-sm text-gray-500 mt-1">IPK Terkini</div>
+                </div>
+                <div class="p-4">
+                    <div class="text-3xl font-bold text-white">4 bln</div>
+                    <div class="text-sm text-gray-500 mt-1">PKL Experience</div>
+                </div>
+                <div class="p-4">
+                    <div class="text-3xl font-bold text-white">13+</div>
+                    <div class="text-sm text-gray-500 mt-1">Tech Skills</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-secondary/30 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-accent to-purple-600 rounded-2xl opacity-30 blur-lg"></div>
+                        <div class="relative glass-card rounded-2xl p-8 border border-slate-700">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-16 h-16 rounded-full bg-accent/20 flex items-center justify-center">
+                                    <i class="fas fa-user-graduate text-2xl text-accent"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-white">Pendidikan</h3>
+                                    <p class="text-gray-400 text-sm">Riwayat Akademik</p>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <div class="border-l-2 border-accent pl-4 relative">
+                                    <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-accent"></div>
+                                    <h4 class="text-white font-bold">Satu University</h4>
+                                    <p class="text-accent text-sm">S1 Informatika</p>
+                                    <p class="text-gray-400 text-sm mt-1">Sep 2025 - Jun 2029 (Aktif)</p>
+                                    <p class="text-gray-300 text-sm mt-2 font-semibold">IPK: 3.63</p>
+                                </div>
+                                
+                                <div class="border-l-2 border-slate-600 pl-4 relative">
+                                    <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-slate-600"></div>
+                                    <h4 class="text-white font-bold">SMKN 11 Bandung</h4>
+                                    <p class="text-gray-400 text-sm">Rekayasa Perangkat Lunak (RPL)</p>
+                                    <p class="text-gray-500 text-xs mt-2">Alumni | Fondasi kuat dalam programming dan software engineering</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="order-1 md:order-2">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Tentang Saya</h2>
+                    <div class="w-20 h-1 bg-accent rounded-full mb-6"></div>
+                    <p class="text-gray-300 leading-relaxed mb-6">
+                        Halo! Saya Rasyad Atha Zahran, mahasiswa Informatika di Satu University dengan IPK 3.63. Berawal dari SMKN 11 Bandung jurusan RPL, saya memiliki fondasi teknis yang kuat dalam pengembangan perangkat lunak.
+                    </p>
+                    <p class="text-gray-300 leading-relaxed mb-6">
+                        Pengalaman PKL selama 4 bulan di PT Chlorine Digital Media memberikan saya exposure industri nyata dalam membangun website APJI (Asosiasi Pengusaha Jasaboga Indonesia) menggunakan Laravel, PHP, dan berbagai teknologi modern.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4 mt-8">
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-accent"></i>
+                            <span class="text-gray-300">Problem Solver</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-accent"></i>
+                            <span class="text-gray-300">Fast Learner</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-accent"></i>
+                            <span class="text-gray-300">Team Collaboration</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-accent"></i>
+                            <span class="text-gray-300">Detail Oriented</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Skills & Keahlian</h2>
+                <div class="w-20 h-1 bg-accent mx-auto rounded-full"></div>
+                <p class="mt-4 text-gray-400">Teknologi yang saya kuasai dari SMK dan pengalaman PKL.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Programming Languages -->
+                <div class="glass-card p-8 rounded-2xl border border-slate-700">
+                    <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+                        <i class="fas fa-code text-accent"></i> Bahasa Pemrograman
+                    </h3>
+                    <div class="space-y-5">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300 flex items-center gap-2"><i class="fab fa-php text-blue-400"></i> PHP</span>
+                                <span class="text-accent">90%</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-2.5">
+                                <div class="bg-blue-500 h-2.5 rounded-full skill-fill" style="--target-width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300 flex items-center gap-2"><i class="fab fa-cuttlefish text-purple-400"></i> C / C#</span>
+                                <span class="text-accent">75%</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-2.5">
+                                <div class="bg-purple-500 h-2.5 rounded-full skill-fill" style="--target-width: 75%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300 flex items-center gap-2"><i class="fas fa-database text-orange-400"></i> SQL / MySQL</span>
+                                <span class="text-accent">85%</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-2.5">
+                                <div class="bg-orange-500 h-2.5 rounded-full skill-fill" style="--target-width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Web Technologies -->
+                <div class="glass-card p-8 rounded-2xl border border-slate-700">
+                    <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+                        <i class="fas fa-globe text-accent"></i> Web Technologies
+                    </h3>
+                    <div class="space-y-5">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300 flex items-center gap-2"><i class="fab fa-laravel text-red-500"></i> Laravel</span>
+                                <span class="text-accent">85%</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-2.5">
+                                <div class="bg-red-500 h-2.5 rounded-full skill-fill" style="--target-width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300 flex items-center gap-2"><i class="fab fa-html5 text-orange-500"></i> HTML & CSS</span>
+                                <span class="text-accent">95%</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-2.5">
+                                <div class="bg-orange-500 h-2.5 rounded-full skill-fill" style="--target-width: 95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300 flex items-center gap-2"><i class="fas fa-wind text-cyan-400"></i> Tailwind CSS</span>
+                                <span class="text-accent">88%</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-2.5">
+                                <div class="bg-cyan-400 h-2.5 rounded-full skill-fill" style="--target-width: 88%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- All Skills Tags -->
+            <div class="mt-12 glass-card p-8 rounded-2xl border border-slate-700">
+                <h3 class="text-xl font-bold text-white mb-6 text-center">Semua Keahlian</h3>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <span class="skill-tag px-4 py-2 bg-slate-800 rounded-full text-gray-300 text-sm border border-slate-600 hover:border-accent hover:text-accent cursor-default">
+                        <i class="fab fa-php mr-2"></i>PHP
+                    </span>
+                    <span class="skill-tag px-4 py-2 bg-slate-800 rounded-full text-gray-300 text-sm border border-slate-600 hover:border-accent hover:text-accent cursor-default">
+                        <i class="fab fa-laravel mr-2"></i>Laravel
+                    </span>
+                    <span class="skill-tag px-4 py-2 bg-slate-800 rounded-full text-gray-300 text-sm border border-slate-600 hover:border-accent hover:text-accent cursor-default">
+                        <i class="fas fa-database mr-2"></i>MySQL
+                    </span>
+                    <span class="skill-tag px-4 py-2 bg-slate-800 rounded-full text-gray-300 text-sm border border-slate-600 hover:border-accent hover:text-accent cursor-default">
+                        <i class="fas fa-wind mr-2"></i>Tailwind CSS
+                    </span>
+                    <span class="skill-tag px-4 py-2 bg-slate-800 rounded-full text-gray-300 text-sm border border-slate-600 hover:border-accent hover:text-accent cursor-default">
+                        <i class="fab fa-bootstrap mr-2"></i>Bootstrap
+                    </span>
+                    <span class="skill-tag px-4 py-2 bg-slate-800 rounded-full text-gray-300 text-sm border border-slate-600 hover:border-accent hover:text-accent cursor-default">
+                        <i class="fab fa-html5 mr-2"></i>HTML
+                    </span>
+                    <span class="skill-tag px-4 py-2 bg-slate-800 rounded-full text-gray-300 text-sm border border-slate-600 hover:border-accent hover:text-accent cursor-default">
+                        <i class="fab fa-css3-alt mr-2"></i>CSS
+                    </span>
+                    <span class="skill-tag px-4 py-2 bg-slate-800 rounded-full text-gray-300 text-sm border border-slate-600 hover:border-accent hover:text-accent cursor-default">
+                        <i class="fab fa-wordpress mr-2"></i>WordPress
+                    </span>
+                    <span class="skill-tag px-4 py-2 bg-slate-800 rounded-full text-gray-300 text-sm border border-slate-600 hover:border-accent hover:text-accent cursor-default">
+                        <i class="fab fa-github mr-2"></i>GitHub
+                    </span>
+                    <span class="skill-tag px-4 py-2 bg-slate-800 rounded-full text-gray-300 text-sm border border-slate-600 hover:border-accent hover:text-accent cursor-default">
+                        <i class="fas fa-code mr-2"></i>C
+                    </span>
+                    <span class="skill-tag px-4 py-2 bg-slate-800 rounded-full text-gray-300 text-sm border border-slate-600 hover:border-accent hover:text-accent cursor-default">
+                        <i class="fas fa-code mr-2"></i>C#
+                    </span>
+                    <span class="skill-tag px-4 py-2 bg-slate-800 rounded-full text-gray-300 text-sm border border-slate-600 hover:border-accent hover:text-accent cursor-default">
+                        <i class="fas fa-project-diagram mr-2"></i>OOP
+                    </span>
+                    <span class="skill-tag px-4 py-2 bg-slate-800 rounded-full text-gray-300 text-sm border border-slate-600 hover:border-accent hover:text-accent cursor-default">
+                        <i class="fas fa-network-wired mr-2"></i>IoT
+                    </span>
+                    <span class="skill-tag px-4 py-2 bg-slate-800 rounded-full text-gray-300 text-sm border border-slate-600 hover:border-accent hover:text-accent cursor-default">
+                        <i class="fas fa-table mr-2"></i>Microsoft Excel
+                    </span>
+                    <span class="skill-tag px-4 py-2 bg-slate-800 rounded-full text-gray-300 text-sm border border-slate-600 hover:border-accent hover:text-accent cursor-default">
+                        <i class="fas fa-server mr-2"></i>PhpMyAdmin
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-24 bg-secondary/30 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Pengalaman Kerja</h2>
+                <div class="w-20 h-1 bg-accent mx-auto rounded-full"></div>
+                <p class="mt-4 text-gray-400">Riwayat magang dan pengalaman industri.</p>
+            </div>
+
+            <div class="relative timeline-line max-w-4xl mx-auto">
+                <!-- PKL Experience -->
+                <div class="relative pl-12 md:pl-0 mb-12 group">
+                    <div class="md:flex items-center justify-between w-full">
+                        <div class="hidden md:block w-5/12 text-right pr-8">
+                            <h3 class="text-xl font-bold text-white group-hover:text-accent transition-colors">Web Developer Intern</h3>
+                            <p class="text-accent font-medium">PT Chlorine Digital Media</p>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 w-8 h-8 bg-secondary border-4 border-accent rounded-full z-10 flex items-center justify-center">
+                            <div class="w-2 h-2 bg-white rounded-full"></div>
+                        </div>
+                        <div class="md:w-5/12 md:pl-8">
+                            <span class="inline-block px-3 py-1 bg-slate-800 rounded-full text-xs text-gray-400 mb-2 border border-slate-700">Nov 2024 - Mar 2025 · 4 bln</span>
+                            <div class="md:hidden mb-2">
+                                <h3 class="text-xl font-bold text-white">Web Developer Intern</h3>
+                                <p class="text-accent font-medium">PT Chlorine Digital Media</p>
+                            </div>
+                            <div class="glass-card p-6 rounded-xl hover-card cursor-pointer" onclick="toggleDetails('job1')">
+                                <p class="text-gray-400 text-sm mb-3">Membuat project website APJI (Asosiasi Pengusaha Jasaboga Indonesia)</p>
+                                <div class="flex flex-wrap gap-2 mb-3">
+                                    <span class="px-2 py-1 bg-slate-800 rounded text-xs text-gray-300">Laravel</span>
+                                    <span class="px-2 py-1 bg-slate-800 rounded text-xs text-gray-300">PHP</span>
+                                    <span class="px-2 py-1 bg-slate-800 rounded text-xs text-gray-300">MySQL</span>
+                                    <span class="px-2 py-1 bg-slate-800 rounded text-xs text-gray-300">Tailwind</span>
+                                </div>
+                                <div id="job1" class="hidden mt-4 pt-4 border-t border-slate-700 text-sm text-gray-300 space-y-2">
+                                    <p>• Mengembangkan website company profile dan sistem informasi untuk APJI menggunakan Laravel framework.</p>
+                                    <p>• Implementasi fitur CRUD, autentikasi user, dan dashboard admin.</p>
+                                    <p>• Menggunakan GitHub untuk version control dan kolaborasi tim.</p>
+                                    <p>• Menerapkan prinsip OOP dalam pengembangan backend.</p>
+                                    <p>• Optimasi database menggunakan MySQL dan PhpMyAdmin.</p>
+                                </div>
+                                <div class="text-center mt-2 text-xs text-accent">
+                                    <i class="fas fa-chevron-down"></i> Klik untuk detail
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificates Section -->
+    <section id="certificates" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div class="mb-6 md:mb-0">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Sertifikat & Pelatihan</h2>
+                    <div class="w-20 h-1 bg-accent rounded-full"></div>
+                    <p class="mt-4 text-gray-400">Dokumentasi kompetensi dan pengembangan diri.</p>
+                </div>
+                
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterCertificates('all')" class="filter-btn active px-4 py-2 rounded-full text-sm font-medium bg-accent text-white transition-all">Semua</button>
+                    <button onclick="filterCertificates('tech')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-slate-800 text-gray-400 hover:bg-slate-700 transition-all">Teknologi</button>
+                    <button onclick="filterCertificates('competition')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-slate-800 text-gray-400 hover:bg-slate-700 transition-all">Kompetisi</button>
+                    <button onclick="filterCertificates('course')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-slate-800 text-gray-400 hover:bg-slate-700 transition-all">Kursus</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="cert-grid">
+                
+                <!-- Cert 1: Microsoft Azure AI Fundamentals -->
+                <div class="cert-item course group relative rounded-xl overflow-hidden cursor-pointer" onclick="openModal('cert1')">
+                    <div class="relative w-full h-64 overflow-hidden bg-slate-800">
+                        <img 
+                            src="certificates/azure_ai_fundamentals.jpg" 
+                            alt="Microsoft Azure AI Fundamentals"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        >
+                        <div class="hidden absolute inset-0 bg-gradient-to-br from-blue-600 to-slate-900 items-center justify-center">
+                            <i class="fab fa-microsoft text-6xl text-white/20"></i>
+                        </div>
+                        <div class="absolute inset-0 certificate-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <div>
+                                <p class="text-accent font-bold text-sm mb-1">Lihat Detail</p>
+                                <h3 class="text-white font-bold text-lg">Azure AI Fundamentals</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-secondary border border-slate-700 border-t-0 rounded-b-xl">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-white font-bold">Azure AI Fundamentals</h3>
+                                <p class="text-gray-400 text-sm">Microsoft & Great Nusa</p>
+                            </div>
+                            <span class="text-xs bg-slate-800 text-gray-300 px-2 py-1 rounded border border-slate-600">Sep 2025</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cert 2: RAFATECH 2025 Web Development -->
+                <div class="cert-item competition group relative rounded-xl overflow-hidden cursor-pointer" onclick="openModal('cert2')">
+                    <div class="relative w-full h-64 overflow-hidden bg-slate-800">
+                        <img 
+                            src="certificates/rafatech_2025.jpg" 
+                            alt="RAFATECH 2025"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        >
+                        <div class="hidden absolute inset-0 bg-gradient-to-br from-red-600 to-slate-900 items-center justify-center">
+                            <i class="fas fa-trophy text-6xl text-white/20"></i>
+                        </div>
+                        <div class="absolute inset-0 certificate-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <div>
+                                <p class="text-accent font-bold text-sm mb-1">Lihat Detail</p>
+                                <h3 class="text-white font-bold text-lg">RAFATECH 2025</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-secondary border border-slate-700 border-t-0 rounded-b-xl">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-white font-bold">Web Development Competition</h3>
+                                <p class="text-gray-400 text-sm">RAFATECH 2025</p>
+                            </div>
+                            <span class="text-xs bg-slate-800 text-gray-300 px-2 py-1 rounded border border-slate-600">Okt 2025</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cert 3: KiDi IoT Workshop -->
+                <div class="cert-item tech group relative rounded-xl overflow-hidden cursor-pointer" onclick="openModal('cert3')">
+                    <div class="relative w-full h-64 overflow-hidden bg-slate-800">
+                        <img 
+                            src="certificates/kidi_iot_workshop.jpg" 
+                            alt="Workshop KiDi IoT"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        >
+                        <div class="hidden absolute inset-0 bg-gradient-to-br from-cyan-600 to-slate-900 items-center justify-center">
+                            <i class="fas fa-network-wired text-6xl text-white/20"></i>
+                        </div>
+                        <div class="absolute inset-0 certificate-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <div>
+                                <p class="text-accent font-bold text-sm mb-1">Lihat Detail</p>
+                                <h3 class="text-white font-bold text-lg">Workshop KiDi IoT</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-secondary border border-slate-700 border-t-0 rounded-b-xl">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-white font-bold">Workshop & Hands On KiDi IoT</h3>
+                                <p class="text-gray-400 text-sm">Telkom Indonesia</p>
+                            </div>
+                            <span class="text-xs bg-slate-800 text-gray-300 px-2 py-1 rounded border border-slate-600">Jan 2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cert 4: KiDi IoT Online Training -->
+                <div class="cert-item tech group relative rounded-xl overflow-hidden cursor-pointer" onclick="openModal('cert4')">
+                    <div class="relative w-full h-64 overflow-hidden bg-slate-800">
+                        <img 
+                            src="certificates/kidi_iot_training.jpg" 
+                            alt="Pelatihan KiDi IoT"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        >
+                        <div class="hidden absolute inset-0 bg-gradient-to-br from-purple-600 to-slate-900 items-center justify-center">
+                            <i class="fas fa-graduation-cap text-6xl text-white/20"></i>
+                        </div>
+                        <div class="absolute inset-0 certificate-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <div>
+                                <p class="text-accent font-bold text-sm mb-1">Lihat Detail</p>
+                                <h3 class="text-white font-bold text-lg">Pelatihan KiDi IoT</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-secondary border border-slate-700 border-t-0 rounded-b-xl">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-white font-bold">Pelatihan Online KiDi IoT</h3>
+                                <p class="text-gray-400 text-sm">SMKN 11 Bandung</p>
+                            </div>
+                            <span class="text-xs bg-slate-800 text-gray-300 px-2 py-1 rounded border border-slate-600">Mar 2024</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-secondary/30">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Mari Bekerja Sama</h2>
+            <p class="text-gray-400 mb-10">Tertarik untuk berkolaborasi? Hubungi saya untuk project atau magang.</p>
+            
+            <div class="flex justify-center gap-6 mb-12">
+                <a href="https://github.com" target="_blank" class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-gray-400 hover:bg-accent hover:text-white transition-all transform hover:scale-110">
+                    <i class="fab fa-github text-xl"></i>
+                </a>
+                <a href="https://linkedin.com" target="_blank" class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-gray-400 hover:bg-blue-600 hover:text-white transition-all transform hover:scale-110">
+                    <i class="fab fa-linkedin-in text-xl"></i>
+                </a>
+                <a href="https://instagram.com" target="_blank" class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-gray-400 hover:bg-pink-600 hover:text-white transition-all transform hover:scale-110">
+                    <i class="fab fa-instagram text-xl"></i>
+                </a>
+                <a href="mailto:rasyad.atha@email.com" class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-gray-400 hover:bg-red-600 hover:text-white transition-all transform hover:scale-110">
+                    <i class="fas fa-envelope text-xl"></i>
+                </a>
+            </div>
+            
+            <div class="glass-card p-8 rounded-2xl text-left">
+                <form onsubmit="event.preventDefault(); alert('Pesan terkirim! Terima kasih telah menghubungi Rasyad.');" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <input type="text" placeholder="Nama Anda" required class="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors">
+                        <input type="email" placeholder="Email Anda" required class="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors">
+                    </div>
+                    <input type="text" placeholder="Subjek" class="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors">
+                    <textarea rows="4" placeholder="Pesan Anda..." required class="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors"></textarea>
+                    <button type="submit" class="w-full bg-accent hover:bg-accentHover text-white font-bold py-3 rounded-lg transition-all shadow-lg shadow-accent/20">
+                        Kirim Pesan
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary border-t border-slate-800 py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center text-gray-500 text-sm">
+            <p>&copy; 2025 Rasyad Atha Zahran</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="cert-modal" class="fixed inset-0 z-[60] hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-slate-900/90 transition-opacity" aria-hidden="true" onclick="closeModal()"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div class="inline-block align-bottom bg-slate-800 rounded-2xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-2xl sm:w-full border border-slate-700">
+                <div class="relative">
+                    <div id="modal-header-bg" class="h-32 bg-gradient-to-r from-blue-600 to-cyan-600 flex items-center justify-center">
+                        <i id="modal-icon" class="fas fa-award text-6xl text-white/30"></i>
+                    </div>
+                    <button onclick="closeModal()" class="absolute top-4 right-4 bg-black/20 hover:bg-black/40 text-white rounded-full p-2 transition-colors">
+                        <i class="fas fa-times text-xl w-6 h-6 flex items-center justify-center"></i>
+                    </button>
+                </div>
+                <div class="px-6 py-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-white" id="modal-title">Certificate Title</h3>
+                            <p class="text-accent font-medium" id="modal-issuer">Issuer Name</p>
+                        </div>
+                        <span class="bg-slate-700 text-gray-300 px-3 py-1 rounded-full text-sm" id="modal-date">2024</span>
+                    </div>
+                    <div class="space-y-4 text-gray-300 text-sm leading-relaxed">
+                        <p id="modal-desc">Deskripsi detail tentang sertifikat ini.</p>
+                        <div class="bg-slate-900/50 p-4 rounded-lg border border-slate-700">
+                            <h4 class="text-white font-semibold mb-2">Detail:</h4>
+                            <ul class="list-disc list-inside space-y-1 text-gray-400" id="modal-skills">
+                                <li>Detail 1</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="mt-8 flex justify-end">
+                        <button onclick="closeModal()" class="bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 rounded-lg transition-colors">Tutup</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>
